@@ -48,15 +48,19 @@
   <section class="song-section" id="song">
     <div class="wrap">
       <div class="song-card reveal">
-        <a class="song-thumb" href="https://www.facebook.com/share/v/1ACe2QjxeA/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="AC Chang 的歌曲 Reel">
+        <button type="button" class="song-thumb" id="songThumb" aria-label="播放 AC Chang 的歌曲 Reel">
           <img src="../../assets/song-ac-chang.jpg" alt="RIP Jacky Liang — By A Chang">
-        </a>
+          <span class="song-thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        </button>
         <div class="song-copy">
           <p class="kind" data-i18n="song.kind">网友创作歌曲 · AC Chang</p>
           <h2 data-i18n="song.title">RIP Jacky Liang</h2>
           <p data-i18n="song.desc">由网友 AC Chang 创作并分享在 Facebook Reel。点击前往原帖观看，作者与歌词以原帖为准。</p>
         </div>
-        <a class="btn btn-primary" href="https://www.facebook.com/share/v/1ACe2QjxeA/?mibextid=wwXIfr" target="_blank" rel="noopener" data-i18n="song.cta">在 Facebook 观看 ↗</a>
+        <div class="song-actions">
+          <button type="button" class="btn btn-primary" id="fbPlay" data-i18n="song.play">浮窗播放</button>
+          <a class="song-external" href="https://www.facebook.com/share/v/1ACe2QjxeA/?mibextid=wwXIfr" target="_blank" rel="noopener" data-i18n="song.cta">在 Facebook 打开 ↗</a>
+        </div>
       </div>
     </div>
   </section>
@@ -111,6 +115,14 @@
   </div>
 </div>
 
+<div class="lightbox fb-lightbox" id="fbLightbox" hidden role="dialog" aria-modal="true" aria-label="Facebook Reel 播放">
+  <div class="lightbox-inner fb-lightbox-inner">
+    <button class="close" id="fbClose" aria-label="关闭">×</button>
+    <div class="fb-frame"><iframe id="fbPlayer" title="AC Chang · RIP Jacky Liang" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1834939124472975%2F&show_text=false&width=560&height=720" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <div class="lightbox-bar"><span data-i18n="fb.title">AC Chang · RIP Jacky Liang</span><a href="https://www.facebook.com/share/v/1ACe2QjxeA/?mibextid=wwXIfr" target="_blank" rel="noopener" data-i18n="fb.open">在 Facebook 打开 ↗</a></div>
+  </div>
+</div>
+
 <script>
 const CFG = {
   videos: [
@@ -161,8 +173,12 @@ const I18N = {
     'hero.videos': '看录像', 'hero.photos': '看照片集',
     'song.kind': '网友创作歌曲 · AC Chang',
     'song.title': 'RIP Jacky Liang',
-    'song.desc': '由网友 AC Chang 创作并分享在 Facebook Reel。点击前往原帖观看，作者与歌词以原帖为准。',
-    'song.cta': '在 Facebook 观看 ↗',
+    'song.desc': '由网友 AC Chang 创作并分享在 Facebook Reel。点击可浮窗播放，或前往原帖观看；作者与歌词以原帖为准。',
+    'song.cta': '在 Facebook 打开 ↗',
+    'song.play': '浮窗播放',
+    'fb.title': 'AC Chang · RIP Jacky Liang',
+    'fb.close': '关闭',
+    'fb.open': '在 Facebook 打开 ↗',
     'videos.title': '发言与游行影像',
     'videos.desc': '点击卡片在本页播放；也可以在 YouTube 打开原视频。',
     'photos.title': '照片集',
@@ -188,8 +204,12 @@ const I18N = {
     'hero.videos': 'Watch videos', 'hero.photos': 'Browse photos',
     'song.kind': 'Community-created song · AC Chang',
     'song.title': 'RIP Jacky Liang',
-    'song.desc': 'A community-created song by AC Chang, shared on Facebook Reel. Open the original post to watch; author and lyrics are as shown there.',
-    'song.cta': 'Watch on Facebook ↗',
+    'song.desc': 'A community-created song by AC Chang, shared on Facebook Reel. Play it in a popup or open the original post; author and lyrics are as shown there.',
+    'song.cta': 'Open on Facebook ↗',
+    'song.play': 'Play in popup',
+    'fb.title': 'AC Chang · RIP Jacky Liang',
+    'fb.close': 'Close',
+    'fb.open': 'Open on Facebook ↗',
     'videos.title': 'Speeches & march footage',
     'videos.desc': 'Click a card to play here, or open the original on YouTube.',
     'photos.title': 'Photo albums',
@@ -324,6 +344,33 @@ document.querySelectorAll('.lang-switch button').forEach(btn => {
     if (btn) open(btn.dataset.id, btn.dataset.title);
   });
   $('#lightboxClose').addEventListener('click', close);
+  box.addEventListener('click', ev => { if (ev.target === box) close(); });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !box.hidden) close(); });
+})();
+
+/* Facebook Reel popup */
+(function fbPopup() {
+  const box = $('#fbLightbox'), player = $('#fbPlayer'), closeBtn = $('#fbClose');
+  function buildSrc() {
+    const w = Math.min(560, Math.max(300, window.innerWidth - 32));
+    const h = Math.round(w * 720 / 560);
+    const href = encodeURIComponent('https://www.facebook.com/reel/1834939124472975/');
+    return `https://www.facebook.com/plugins/video.php?href=${href}&show_text=false&width=${w}&height=${h}`;
+  }
+  // The iframe src is set in the HTML so the cover is ready when opened.
+  function open() {
+    box.hidden = false;
+    document.body.classList.add('is-locked');
+    closeBtn.focus();
+  }
+  function close() {
+    box.hidden = true;
+    document.body.classList.remove('is-locked');
+    player.src = buildSrc(); // stop playback and reload the cover for next time
+  }
+  $('#songThumb').addEventListener('click', open);
+  $('#fbPlay').addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
   box.addEventListener('click', ev => { if (ev.target === box) close(); });
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !box.hidden) close(); });
 })();
