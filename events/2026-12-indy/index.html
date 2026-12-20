@@ -50,7 +50,7 @@
       <div class="section-head reveal">
         <div>
           <h2 data-i18n="videos.title">发言与游行影像</h2>
-          <p data-i18n="videos.desc">点击卡片在本页播放；也可以在 YouTube 打开原视频。部分链接仍在补充中。</p>
+          <p data-i18n="videos.desc">点击卡片在本页播放；也可以在 YouTube 打开原视频。</p>
         </div>
       </div>
       <div class="grid videos" id="videoGrid"></div>
@@ -62,7 +62,7 @@
       <div class="section-head reveal">
         <div>
           <h2 data-i18n="photos.title">照片集</h2>
-          <p data-i18n="photos.desc">点击打开原相册；来源和拍摄者标注如下。部分链接仍在补充中。</p>
+          <p data-i18n="photos.desc">点击打开原相册；来源和拍摄者标注如下。</p>
         </div>
       </div>
       <div class="grid albums" id="albumGrid"></div>
@@ -123,12 +123,14 @@ const CFG = {
   ],
   albums: [
     { key: 'bingqi', tone: 'c', coverZh: '照片集', coverEn: 'Album', titleZh: '照片集 · Bingqi', titleEn: 'Photo album · Bingqi',
-      by: 'Bingqi', sourceZh: 'Amazon Photos 相册', sourceEn: 'Amazon Photos album', pending: true },
+      by: 'Bingqi', sourceZh: 'Amazon Photos 相册', sourceEn: 'Amazon Photos album',
+      link: 'https://www.amazon.com/photos/shared/album/_jVOTqT4ScCW25WceRMAcw.pGN-knZ4H0ali74QC3NjPA' },
     { key: 'xuhui', tone: 'a', coverZh: '照片集', coverEn: 'Album', titleZh: '照片集 · 徐辉', titleEn: 'Photo album · 徐辉',
       by: '徐辉', sourceZh: 'Google Photos 相册', sourceEn: 'Google Photos album',
       link: 'https://photos.app.goo.gl/8rra5TCiqwCA1YmZ7' },
     { key: 'zhuang', tone: 'b', coverZh: '照片与视频', coverEn: 'Photos & video', titleZh: '照片与视频 · 彩烟游士 @XZW', titleEn: 'Photos & video · 彩烟游士 @XZW',
-      by: '彩烟游士 @XZW', sourceZh: 'Google Drive 文件夹', sourceEn: 'Google Drive folder', pending: true }
+      by: '彩烟游士 @XZW', sourceZh: 'Google Drive 文件夹', sourceEn: 'Google Drive folder',
+      link: 'https://drive.google.com/drive/folders/1Blekl1scSjJU5wiUVjVx1twtcx0-pksi' }
   ]
 };
 
@@ -142,9 +144,9 @@ const I18N = {
     'hero.desc': '本页汇集 2026 年 12 月印第安纳州社区集会期间由社区成员拍摄的照片和视频。内容由志愿者整理，照片与视频版权归原作者所有。',
     'hero.videos': '看录像', 'hero.photos': '看照片集',
     'videos.title': '发言与游行影像',
-    'videos.desc': '点击卡片在本页播放；也可以在 YouTube 打开原视频。部分链接仍在补充中。',
+    'videos.desc': '点击卡片在本页播放；也可以在 YouTube 打开原视频。',
     'photos.title': '照片集',
-    'photos.desc': '点击打开原相册；来源和拍摄者标注如下。部分链接仍在补充中。',
+    'photos.desc': '点击打开原相册；来源和拍摄者标注如下。',
     'kind.speech': '发言', 'kind.march': '游行',
     'video.open': '在 YouTube 打开 ↗',
     'video.play': '播放视频：',
@@ -165,9 +167,9 @@ const I18N = {
     'hero.desc': 'A collection of photos and videos recorded by community members during December 2026 community gatherings in Indiana. Compiled by volunteers; all media belongs to its original creators.',
     'hero.videos': 'Watch videos', 'hero.photos': 'Browse photos',
     'videos.title': 'Speeches & march footage',
-    'videos.desc': 'Click a card to play here, or open the original on YouTube. Some links are still being added.',
+    'videos.desc': 'Click a card to play here, or open the original on YouTube.',
     'photos.title': 'Photo albums',
-    'photos.desc': 'Open the original album; source and photographer credits are listed below. Some links are still being added.',
+    'photos.desc': 'Open the original album; source and photographer credits are listed below.',
     'kind.speech': 'Speech', 'kind.march': 'March',
     'video.open': 'Open on YouTube ↗',
     'video.play': 'Play video: ',
