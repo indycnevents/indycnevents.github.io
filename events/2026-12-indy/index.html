@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社区集会回顾 · Indy CN Events</title>
+<meta name="description" content="Community rally recap: speeches, march footage and photo albums from December 2026 gatherings in Indiana.">
+<meta name="theme-color" content="#f5f2eb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="社区集会回顾 · Indy CN Events">
+<meta property="og:description" content="Speeches, march footage and photo albums from December 2026 community gatherings in Indiana.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="sr-only" href="#main">跳到主要内容</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span><span data-i18n="brand">Indy CN Events</span></a>
+    <div class="header-right">
+      <nav class="nav" aria-label="页面导航">
+        <a href="#videos" data-i18n="nav.videos">录像</a>
+        <a href="#photos" data-i18n="nav.photos">照片集</a>
+        <a href="#about" data-i18n="nav.about">关于</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="语言 / Language">
+        <button type="button" data-lang="zh" class="is-active">中文</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">社区影像档案 · 2026 年 12 月</span></p>
+      <h1><span data-i18n="hero.titlePre">社区集会</span><span class="accent" data-i18n="hero.titleAccent">回顾</span></h1>
+      <p class="lead" data-i18n="hero.lead">发言、游行影像与照片集 · 印第安纳州</p>
+      <p class="desc" data-i18n="hero.desc">本页汇集 2026 年 12 月印第安纳州社区集会期间由社区成员拍摄的照片和视频。内容由志愿者整理，照片与视频版权归原作者所有。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#videos" data-i18n="hero.videos">看录像</a>
+        <a class="btn btn-ghost" href="#photos" data-i18n="hero.photos">看照片集</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="videos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <h2 data-i18n="videos.title">发言与游行影像</h2>
+          <p data-i18n="videos.desc">点击卡片在本页播放；也可以在 YouTube 打开原视频。部分链接仍在补充中。</p>
+        </div>
+      </div>
+      <div class="grid videos" id="videoGrid"></div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="photos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <h2 data-i18n="photos.title">照片集</h2>
+          <p data-i18n="photos.desc">点击打开原相册；来源和拍摄者标注如下。部分链接仍在补充中。</p>
+        </div>
+      </div>
+      <div class="grid albums" id="albumGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="info-panel reveal">
+        <h3 data-i18n="about.h3">关于本页</h3>
+        <p data-i18n="about.p1">本页由社区志愿者整理，不代表任何机构。照片和视频版权归原作者所有。日期标注来自来源视频标题和聊天记录。</p>
+        <p data-i18n="about.p2">如果你发现内容有误，或希望补充链接、更正署名，请联系活动组织者。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span data-i18n="footer.left">Indy CN Events · 社区活动记录</span>
+    <span><a href="../../index.html" data-i18n="footer.back">返回活动列表</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="视频播放">
+  <div class="lightbox-inner">
+    <button class="close" id="lightboxClose" aria-label="关闭">×</button>
+    <div class="frame"><iframe id="player" title="视频播放器" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <div class="lightbox-bar"><span id="playerTitle"></span><a id="playerLink" href="#" target="_blank" rel="noopener" data-i18n="video.open">在 YouTube 打开 ↗</a></div>
+  </div>
+</div>
+
+<script>
+const CFG = {
+  videos: [
+    { id: 'xeXTHdQQYCw', kind: 'speech', date: 'Dec 19',
+      titleZh: 'Amy Xu', titleEn: 'Amy Xu',
+      roleZh: 'CHS 11 年级学生', roleEn: '11th grade student, CHS' },
+    { id: null, kind: 'speech', date: 'Dec 2026',
+      titleZh: 'Fady Qaddoura', titleEn: 'Fady Qaddoura',
+      roleZh: '印第安纳州参议员', roleEn: 'Indiana State Senator', pending: true },
+    { id: 'wWnAYryfhFo', kind: 'speech', date: 'Dec 15',
+      titleZh: 'Quanbo Xiong', titleEn: 'Quanbo Xiong',
+      roleZh: 'ICCCI 会长', roleEn: 'President, ICCCI' },
+    { id: 'lVp9N2ZBxGI', kind: 'speech', date: 'Dec 19',
+      titleZh: 'Anita Joshi', titleEn: 'Anita Joshi',
+      roleZh: 'Carmel 市议员', roleEn: 'Carmel City Councilor' },
+    { id: 'scEKXMhPc00', kind: 'speech', date: 'Dec 19',
+      titleZh: 'Kathy Souchet-Downey', titleEn: 'Kathy Souchet-Downey',
+      roleZh: '美国众议员 André Carson 办公室 · 移民服务与特别活动主任',
+      roleEn: 'Immigration Services Director and Special Events Director, Office of U.S. House Representative André Carson' },
+    { id: 'Ut-ohIVJOP4', kind: 'march', date: 'Dec 15',
+      titleZh: '游行录像', titleEn: 'March footage',
+      roleZh: '社区游行 · 2026 年 12 月 15 日', roleEn: 'Community march · December 15, 2026' },
+    { id: 'BkltYi4oKjg', kind: 'march', date: 'Dec 15',
+      titleZh: '游行录像', titleEn: 'March footage',
+      roleZh: '社区游行 · 2026 年 12 月 15 日', roleEn: 'Community march · December 15, 2026' }
+  ],
+  albums: [
+    { key: 'bingqi', tone: 'c', coverZh: '照片集', coverEn: 'Album', titleZh: '照片集 · Bingqi', titleEn: 'Photo album · Bingqi',
+      by: 'Bingqi', sourceZh: 'Amazon Photos 相册', sourceEn: 'Amazon Photos album', pending: true },
+    { key: 'xuhui', tone: 'a', coverZh: '照片集', coverEn: 'Album', titleZh: '照片集 · 徐辉', titleEn: 'Photo album · 徐辉',
+      by: '徐辉', sourceZh: 'Google Photos 相册', sourceEn: 'Google Photos album',
+      link: 'https://photos.app.goo.gl/8rra5TCiqwCA1YmZ7' },
+    { key: 'zhuang', tone: 'b', coverZh: '照片与视频', coverEn: 'Photos & video', titleZh: '照片与视频 · 彩烟游士 @XZW', titleEn: 'Photos & video · 彩烟游士 @XZW',
+      by: '彩烟游士 @XZW', sourceZh: 'Google Drive 文件夹', sourceEn: 'Google Drive folder', pending: true }
+  ]
+};
+
+const I18N = {
+  zh: {
+    'brand': 'Indy CN Events',
+    'nav.videos': '录像', 'nav.photos': '照片集', 'nav.about': '关于',
+    'hero.eyebrow': '社区影像档案 · 2026 年 12 月',
+    'hero.titlePre': '社区集会', 'hero.titleAccent': '回顾',
+    'hero.lead': '发言、游行影像与照片集 · 印第安纳州',
+    'hero.desc': '本页汇集 2026 年 12 月印第安纳州社区集会期间由社区成员拍摄的照片和视频。内容由志愿者整理，照片与视频版权归原作者所有。',
+    'hero.videos': '看录像', 'hero.photos': '看照片集',
+    'videos.title': '发言与游行影像',
+    'videos.desc': '点击卡片在本页播放；也可以在 YouTube 打开原视频。部分链接仍在补充中。',
+    'photos.title': '照片集',
+    'photos.desc': '点击打开原相册；来源和拍摄者标注如下。部分链接仍在补充中。',
+    'kind.speech': '发言', 'kind.march': '游行',
+    'video.open': '在 YouTube 打开 ↗',
+    'video.play': '播放视频：',
+    'pending': '链接待确认',
+    'album.open': '打开相册 ↗',
+    'album.by': '拍摄者',
+    'about.h3': '关于本页',
+    'about.p1': '本页由社区志愿者整理，不代表任何机构。照片和视频版权归原作者所有。日期标注来自来源视频标题和聊天记录。',
+    'about.p2': '如果你发现内容有误，或希望补充链接、更正署名，请联系活动组织者。',
+    'footer.left': 'Indy CN Events · 社区活动记录', 'footer.back': '返回活动列表'
+  },
+  en: {
+    'brand': 'Indy CN Events',
+    'nav.videos': 'Videos', 'nav.photos': 'Photos', 'nav.about': 'About',
+    'hero.eyebrow': 'Community archive · December 2026',
+    'hero.titlePre': 'Community Rally ', 'hero.titleAccent': 'Recap',
+    'hero.lead': 'Speeches, march footage and photo albums · Indiana',
+    'hero.desc': 'A collection of photos and videos recorded by community members during December 2026 community gatherings in Indiana. Compiled by volunteers; all media belongs to its original creators.',
+    'hero.videos': 'Watch videos', 'hero.photos': 'Browse photos',
+    'videos.title': 'Speeches & march footage',
+    'videos.desc': 'Click a card to play here, or open the original on YouTube. Some links are still being added.',
+    'photos.title': 'Photo albums',
+    'photos.desc': 'Open the original album; source and photographer credits are listed below. Some links are still being added.',
+    'kind.speech': 'Speech', 'kind.march': 'March',
+    'video.open': 'Open on YouTube ↗',
+    'video.play': 'Play video: ',
+    'pending': 'Link pending',
+    'album.open': 'Open album ↗',
+    'album.by': 'Photos by',
+    'about.h3': 'About this page',
+    'about.p1': 'This page is maintained by community volunteers and does not represent any organization. Photos and videos belong to their original creators. Date labels come from source video titles and chat notes.',
+    'about.p2': 'For corrections, additional links or credit changes, please contact the event organizers.',
+    'footer.left': 'Indy CN Events · Community archive', 'footer.back': 'Back to all events'
+  }
+};
+
+let lang = 'zh';
+const LANG_KEY = 'indycnevents-lang';
+try { const s = localStorage.getItem(LANG_KEY); if (s === 'en' || s === 'zh') lang = s; } catch (e) {}
+try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'en' || q === 'zh') lang = q; } catch (e) {}
+const t = k => (I18N[lang] && I18N[lang][k]) || I18N.zh[k] || k;
+const $ = (s, r = document) => r.querySelector(s);
+
+function applyStatic() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.title = lang === 'zh' ? '社区集会回顾 · Indy CN Events' : 'Community Rally Recap · Indy CN Events';
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('.lang-switch button').forEach(b => b.classList.toggle('is-active', b.dataset.lang === lang));
+}
+
+function renderVideos() {
+  $('#videoGrid').innerHTML = CFG.videos.map((v) => {
+    const title = lang === 'zh' ? v.titleZh : v.titleEn;
+    const role = lang === 'zh' ? v.roleZh : v.roleEn;
+    const kind = t('kind.' + v.kind);
+    if (v.pending || !v.id) {
+      return `
+      <article class="card card-pending">
+        <div class="thumb thumb-pending"><span class="badge">${v.date}</span><span class="pending-label">${t('pending')}</span></div>
+        <div class="card-body">
+          <p class="kind">${kind}</p>
+          <h3>${title}</h3>
+          <p class="role">${role}</p>
+        </div>
+      </article>`;
+    }
+    return `
+      <article class="card">
+        <button class="thumb" data-id="${v.id}" data-title="${title}" aria-label="${t('video.play')}${title}">
+          <span class="badge">${v.date}</span>
+          <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"
+               onerror="this.closest('.thumb').classList.add('no-thumb')">
+          <span class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span>
+        </button>
+        <div class="card-body">
+          <p class="kind">${kind}</p>
+          <h3>${title}</h3>
+          <p class="role">${role}</p>
+          <a class="mini-link" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">${t('video.open')}</a>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function renderAlbums() {
+  $('#albumGrid').innerHTML = CFG.albums.map((a) => {
+    const cover = lang === 'zh' ? a.coverZh : a.coverEn;
+    const title = lang === 'zh' ? a.titleZh : a.titleEn;
+    const source = lang === 'zh' ? a.sourceZh : a.sourceEn;
+    const pending = !a.link;
+    const tag = pending ? t('pending') : t('album.open');
+    const inner = `
+      <div class="album-cover tone-${a.tone}">
+        <span class="cover-kicker">${t('album.by')} · ${a.by}</span>
+        <span class="cover-title">${cover}</span>
+        <span class="count">${source}</span>
+      </div>
+      <div class="album-body">
+        <h3>${title}</h3>
+        <p>${a.by} · ${source}</p>
+        <span class="go">${tag}</span>
+      </div>`;
+    return pending
+      ? `<div class="album album-pending" aria-disabled="true">${inner}</div>`
+      : `<a class="album" href="${a.link}" target="_blank" rel="noopener">${inner}</a>`;
+  }).join('');
+}
+
+function renderAll() {
+  applyStatic();
+  renderVideos();
+  renderAlbums();
+  revealAll();
+}
+
+function revealAll() {
+  const items = document.querySelectorAll('.reveal');
+  if (!items.length) return;
+  if (!('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('in')); return; }
+  const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+  items.forEach(el => io.observe(el));
+}
+
+document.querySelectorAll('.lang-switch button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (btn.dataset.lang === lang) return;
+    lang = btn.dataset.lang;
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    renderAll();
+  });
+});
+
+/* lightbox */
+(function lightbox() {
+  const box = $('#lightbox'), player = $('#player'), title = $('#playerTitle'), link = $('#playerLink');
+  function open(id, name) {
+    player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+    title.textContent = name;
+    link.href = `https://www.youtube.com/watch?v=${id}`;
+    box.hidden = false;
+    document.body.classList.add('is-locked');
+    $('#lightboxClose').focus();
+  }
+  function close() {
+    player.src = '';
+    box.hidden = true;
+    document.body.classList.remove('is-locked');
+  }
+  document.addEventListener('click', ev => {
+    const btn = ev.target.closest('.thumb[data-id]');
+    if (btn) open(btn.dataset.id, btn.dataset.title);
+  });
+  $('#lightboxClose').addEventListener('click', close);
+  box.addEventListener('click', ev => { if (ev.target === box) close(); });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !box.hidden) close(); });
+})();
+
+renderAll();
+
+const header = document.getElementById('siteHeader');
+const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+</script>
+</body>
+</html>
