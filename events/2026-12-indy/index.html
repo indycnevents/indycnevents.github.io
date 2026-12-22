@@ -158,7 +158,11 @@ const CFG = {
       link: 'https://photos.app.goo.gl/8rra5TCiqwCA1YmZ7' },
     { key: 'zhuang', tone: 'b', coverZh: '照片与视频', coverEn: 'Photos & video', titleZh: '照片与视频 · 彩烟游士 @XZW', titleEn: 'Photos & video · 彩烟游士 @XZW',
       by: '彩烟游士 @XZW', sourceZh: 'Google Drive 文件夹', sourceEn: 'Google Drive folder',
-      link: 'https://drive.google.com/drive/folders/1Blekl1scSjJU5wiUVjVx1twtcx0-pksi' }
+      link: 'https://drive.google.com/drive/folders/1Blekl1scSjJU5wiUVjVx1twtcx0-pksi' },
+    { key: 'yuefan', tone: 'a', coverZh: '照片集', coverEn: 'Album', titleZh: '照片集 · Yuefan Ma 演讲', titleEn: 'Photo album · Yuefan Ma speech',
+      by: 'Lin Wu', noteZh: '演讲人：Yuefan Ma（大学生）', noteEn: 'Speaker: Yuefan Ma, university student',
+      sourceZh: 'Google Drive 文件夹', sourceEn: 'Google Drive folder',
+      link: 'https://drive.google.com/drive/folders/15-BE_r-2e3jebz6ZwBq9GCsBEKuhAp7_' }
   ]
 };
 
@@ -282,6 +286,7 @@ function renderAlbums() {
     const source = lang === 'zh' ? a.sourceZh : a.sourceEn;
     const pending = !a.link;
     const tag = pending ? t('pending') : t('album.open');
+    const note = lang === 'zh' ? a.noteZh : a.noteEn;
     const inner = `
       <div class="album-cover tone-${a.tone}">
         <span class="cover-kicker">${t('album.by')} · ${a.by}</span>
@@ -290,6 +295,7 @@ function renderAlbums() {
       </div>
       <div class="album-body">
         <h3>${title}</h3>
+        ${note ? `<p class="album-note">${note}</p>` : ''}
         <p>${a.by} · ${source}</p>
         <span class="go">${tag}</span>
       </div>`;
